@@ -1,13 +1,19 @@
-def greet(name):
-    """Return a personalized greeting."""
-    hour = int(input('What hour is it (0-23)? '))
-    if hour < 12:
-        return f'Good morning, {name}!'
-    elif hour < 18:
-        return f'Good afternoon, {name}!'
-    else:
-        return f'Good evening, {name}!'
+import os
+from flask import Flask, jsonify
+
+app = Flask(__name__)
 
 
-name = input('What is your name? ')
-print(greet(name))
+@app.route('/health')
+def health():
+    return jsonify({'status': 'running', 'message': 'API is healthy'})
+
+
+@app.route('/hello/<name>')
+def hello(name):
+    return jsonify({'greeting': f'Hello, {name}!'})
+
+
+if __name__ == '__main__':
+    # PORT env var lets us avoid 5000 (macOS AirPlay uses it); default per the sheet
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))

@@ -1,0 +1,14 @@
+# Reference only (Linux): copy to /etc/systemd/system/myapi.service
+# macOS has no systemd, so this was not run. Mac equivalent is launchd.
+[Unit]
+Description=My Flask API
+After=network.target
+
+[Service]
+User=your_username
+WorkingDirectory=/home/your_username/my_first_project
+ExecStart=/usr/local/bin/gunicorn --bind 0.0.0.0:5000 --workers 4 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
