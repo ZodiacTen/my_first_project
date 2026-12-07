@@ -1,0 +1,29 @@
+# docker-compose.yml
+# Host ports differ from the sheet: 5001 (AirPlay uses 5000), 5433 (local Postgres uses 5432).
+# The 'version' key is omitted: it is obsolete in Docker Compose v2.
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: python_course
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5433:5432"   # host 5433: a local PostgreSQL 17 already uses 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    ports:
+      - "5001:5000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: python_course
+      DB_USER: postgres
+      DB_PASSWORD: secret
+
+volumes:
+  pgdata:
